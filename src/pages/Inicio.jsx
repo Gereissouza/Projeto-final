@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
+
 import { Link } from 'react-router-dom';
+
 import PersonalityFilters from '../components/FiltrosPersonalidade.jsx';
+
 import PetCard from '../components/CartaoAnimal.jsx';
+
 import HowItWorks from '../components/ComoFunciona.jsx';
+
 import '../styles/Inicio.css';
 
 export default function Home({ pets, favoritos, onFavoritar }) {
@@ -21,9 +26,11 @@ export default function Home({ pets, favoritos, onFavoritar }) {
   const destaques = pets
     .filter((pet) => selecionadas.length === 0 || pet.personalidades.some((p) => selecionadas.includes(p)))
     .slice(0, 3);
-
-  return (
-    <div>
+    return (
+    
+    
+    
+  <div>
       <section id="inicio" className="hero">
         <div className="container hero-grid">
           <div className="hero-text">
@@ -39,9 +46,10 @@ export default function Home({ pets, favoritos, onFavoritar }) {
               <Link to="/cadastrar" className="btn-secondary">
                 <i className="fa-solid fa-plus"></i> Cadastrar animal
               </Link>
-            </div>
-          </div>
+      </div>
+      </div>
 
+          
           <div className="hero-image-wrapper">
             <img
               src="https://i.ibb.co/Qv6FjCqv/image-Photoroom-1.png"
