@@ -1,28 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
+
 import { Link } from 'react-router-dom';
-import PersonalityFilters from '../components/FiltrosPersonalidade.jsx';
+
 import PetCard from '../components/CartaoAnimal.jsx';
+
 import HowItWorks from '../components/ComoFunciona.jsx';
+
 import '../styles/Inicio.css';
 
 export default function Home({ pets, favoritos, onFavoritar }) {
-  const [selecionadas, setSelecionadas] = useState([]);
-
   useEffect(() => {
-    document.title = 'PetLife — Adote. Cuide. Faça a diferença.';
-  }, []);
+    document.title = 'PetLife — Adote. Cuide. Faça a diferença.';}, []);
 
-  function alternarPersonalidade(id) {
-    if (selecionadas.includes(id)) {
-      setSelecionadas(selecionadas.filter((item) => item !== id));
-    } else {
-      setSelecionadas([...selecionadas, id]);
-    }
-  }
-
-  const destaques = pets
-    .filter((pet) => selecionadas.length === 0 || pet.personalidades.some((p) => selecionadas.includes(p)))
-    .slice(0, 3);
+  const destaques = pets.slice(0, 3);
 
   return (
     <div>
@@ -58,8 +48,6 @@ export default function Home({ pets, favoritos, onFavoritar }) {
         </div>
       </section>
 
-      <PersonalityFilters selecionadas={selecionadas} onAlternar={alternarPersonalidade} />
-
       <section id="animais" className="featured-pets">
         <div className="container">
           <div className="section-header">
@@ -73,33 +61,18 @@ export default function Home({ pets, favoritos, onFavoritar }) {
             </Link>
           </div>
 
-          {destaques.length > 0 ? (
-            <div className="pets-grid">
-              {destaques.map((pet) => (
-                <PetCard
-                  key={pet.id}
-                  pet={pet}
-                  isFavorito={favoritos.includes(pet.id)}
-                  onFavoritar={onFavoritar}
-                />
-              ))}
-            </div>
-          ) : (
-            <div className="estado-vazio">
-              <i className="fa-solid fa-paw"></i>
-              <h3>Nenhum animal com essa personalidade</h3>
-              <p>Tente outro traço ou veja a lista completa.</p>
-              <div className="estado-vazio-acoes">
-                <button type="button" className="btn-ghost" onClick={() => setSelecionadas([])}>
-                  Limpar seleção
-                </button>
-              </div>
-            </div>
-          )}
+          <div className="pets-grid">
+            {destaques.map((pet) => (
+              <PetCard
+                key={pet.id}
+                pet={pet}
+                isFavorito={favoritos.includes(pet.id)}
+                onFavoritar={onFavoritar}
+              />
+            ))}
+          </div>
         </div>
       </section>
 
       <HowItWorks />
-    </div>
-  );
-}
+    </div>);}
